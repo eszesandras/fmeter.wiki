@@ -3,7 +3,7 @@
 
 ```diff
 - minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani
-? Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés
+- Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés
 ```
 
 A specifikációban meg fogalmazott általános megjegyzések:
