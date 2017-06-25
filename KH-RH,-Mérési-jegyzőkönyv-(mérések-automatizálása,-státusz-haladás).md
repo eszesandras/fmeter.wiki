@@ -41,9 +41,9 @@ A mérőműszer Etherneten keresztül vezérelhető.
 + K-faktor értéke: Egy dB/m dimenziójú adat, ami a rendszer kalibrálásából fakad, és amely mindenfajta térerősségmérésre érvényes. Azaz a dBµV-ban mért szintértékekhez hozzá kell adni. U[dBuV]=P[dBm]+107[dB/uV],
 E[dBuV/m]=U[dBuV]+K
 + Antennatípus:	Szintén fix bemeneti adat, amely a reprezentációban megjelenik.
-+ Földrajzi helységnév:	Input adat, TARNOK.
-+ Földrajzi szélesség:	Input adat: 47.380 , ezeket egy gps vevőből kell kivenni
-+ Földrajzi hosszúság:	Input adat: 18.877 
+- Földrajzi helységnév:	Input adat, TARNOK.
+- Földrajzi szélesség:	Input adat: 47.380 , ezeket egy gps vevőből kell kivenni
+- Földrajzi hosszúság:	Input adat: 18.877 
 - Módosítás: a mérés során a műszerből jövő adatokat a sweep time-nak megfelelő sűrűséggel kell megjeleníteni, de menteni csak a megadott period időközönként kell tudni(az eredeti specifikáció nem tartalmazza) ennek a fizikai lehetőségét megvizsgálásra kerül, a paralell lekérdezést ki kell zárni. 
 ```
 ```diff
@@ -238,6 +238,8 @@ E[dBuV/m]=U[dBuV]+K- Teljes mérés időtartama: A mérés időtartama/ mérési
 - Az ESMB csillapítójának státuszát le kell kérdezni és a megfelelő korrekciót hozzá kell adni az FFT szintjéhez (státusz lekérdezés: "INPut:ATTenuation:STATe?" ha visszatérő érték 0 akkor nincs beiktatva csillapító, ha 1 akkor be van iktatva,), az ESMB a saját mért szintet kikorrigálja a korrekció csak a KF kimenetre vonatkozik!
 - ki kell számolni az első átlagolás idejét mérés megkezdése előtt, ez ahhoz szükséges, hogy az FFT analizátor kiszámolja a kívánt pontokat
 + ezek nem időzített mérések, hanem általában manuális mérések
+- Teljesítmény sávszélesség %:	Off, vagy ON default érték 99% a teljes FFT sávszélességben mérhető 
+jelteljesítményhez képest.
 ```
 
 ### Frekvenciamérés EK895 típusú mérővevővel és Advantest R9211C típusú FFT analizátorral
@@ -264,13 +266,13 @@ jelteljesítményhez képest.
 ##### Kimeneti paraméterek:
 ```diff
 * R9211 spektrumkép [dBuV]
-* Csúcsértékhez tartozó frekvenciát (frekvenciákat) a rendszer megkeresi és a markerral automatikusan rááll erre a frekvenciára. A visszaadott érték maga a frekvencia és a mért szint.
-* A rendszer két markerből is képes frekvenciát számítani, átlagolással: f=(f1mark+f2mark)/2
+* Csúcsértékhez tartozó frekvenciát (frekvenciákat) a rendszer megkeresi +/- 2binből kiszámolja, és a markerral automatikusan rááll , A visszaadott érték maga a frekvencia és a mért szint.
 * A Advantest R9211 kimeneti spektrumképének center frekvenciáját az EK895 bemeneti frekvenciája adja, a spektumkép többi frekvenciájának értékét pedig a centerfrekvencia és a span ismeretében számíthatjuk ki, hiszen a képpontok száma fix 801.
 * A rendszernek a mérés ideje alatt folyamatosan frissíteni kell az R9211 FFT analizátor által szolgáltatott spektrumképet.
-* Mivel a spektrumanalizátor felbontása véges frekvenciatartományban ezért burkológörbével el kell látnunk a legnagyobb értéknél lévő frekvencia környezetét (+/- 2 bin) és ebből ki kell számolnia a programnak a közelítő függvény segítségével a legnagyobb számított amplítúdóértéknél lévő frekvenciát. 
-* a szoftvernek az FFT spektrumból meg kell határoznia a beállított érték szerinti teljesítmény sávszélességet.
-*meg kell tudni adni két markert, ami között vizsgálja  a sávfoglaltságot
+* Mivel a spektrumanalizátor felbontása véges frekvenciatartományban ezért burkológörbével el kell látnunk a legnagyobb értéknél lévő frekvencia környezetét (+/- 2 bin) és ebből ki kell számolnia a programnak a közelítő függvény segítségével a legnagyobb számított amplitúdóértéknél lévő frekvenciát. 
+* a szoftvernek az FFT spektrumból meg kell határoznia a beállított érték szerinti OBW-t.
+*meg kell tudni adni két markert, ami között vizsgálja  az OBW-t
+* A kiválasztott időintervallumba eső spektrum adatsorok mentése csv file-ba rögzítve a mérés dátumát, idejét, a markerekhez tartozó adatokkal együtt. Ugyancsak menteni kell a markerezett spektrumképeket csv és jpg fileokban
 ```
 ##### Mérési metódus megjegyzés:
 ```diff
@@ -279,4 +281,6 @@ jelteljesítményhez képest.
 * Az EK-895 vevő GPS jelről van megtáplálva. Az R9211 FFT analizátornak nincs 10 MHz-es referencia bemenete, ezért definiált időben a német DCF-77 hívójelű adóra végzi el a szoftver a referencia  frekvenciamérést, és ami frekvenciahibát kimér a 12kHz-en, azt minden spektrum felvételénél, megjelenítésénél figyelembe kell venni korrekcióként, ezzel az eltolással kell a spektrumot megjeleníteni. Egy kalibrálás által indikált hibát a következő sikeres kalibrálásig figyelembe veszi a szoftver.
 * A teljesítmény sávszélesség értékének megfelelő spektrumrészt jelölni kell, a mért érték numerikusan is meg kell jelenjen.
 * A kimeneti spektrumképnek nem kell szinthelyesnek lennie . 
+* Az r9211 kimeneti spektrumkép értékei [dBuV]-ban vannak megadva
+* A mérésnél figyelembe kell venni sz EK895 korrekcióját, aminek a karakterisztikáját tárolnunk kell a programban.
 ```
