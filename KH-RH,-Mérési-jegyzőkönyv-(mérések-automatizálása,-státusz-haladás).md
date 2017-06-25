@@ -158,20 +158,20 @@ E[dBuV/m]=U[dBuV]+K
 + Teljes mérés időtartama: A mérés időtartama/ mérési idő megadja a mért minták számát. Időtartam maximum: 900 sec.
 + Detektor mód:	PEAK, AVG, FAST, RMS
 + Demodulációs mód: AM, CW, USB, LSB, ISB
-
+```
 ##### Kimeneti paraméterek
-
+```diff
 + Adott térerősséget idő-térerősség diagramon jeleníti meg a rendszer.
 + A mérés befejeztével statisztikai adatokat kell kiszámítani: MEDIAN, AVG, MAXMUM, MINIMUM, RANGE(ezeket a statisztikai értékeket a diagram képpontjaiból számítja a rendszer) Adott mérés kiválasztott paraméterére (pl: AVG) adott időtartamra idődiagramot kell tudni megjeleníteni, kimenteni. 
 - A historikus mérések időbélyeg szerint kiválasztva az online-al megegyező módú megjelenítése.
-
+```
 ##### Mérési metódus megjegyzés
-
+```diff
 - A kiválasztott időintervallumba eső adatsorokat a rendszer CSV állományba menti, rögzítve a mérés dátumát, idejét, adatsorát, statisztikai értékeit.
 + Figyelem: Az azonos műszerrel történő időzített, vagy manuális mérések esetén vizsgálni kell, hogy az adott műszer foglalt-e már. Ha igen, akkor a rendszer az operátornak jelzi az átfedést.
 - mérési holtidőt kell hagynunk (ESMB-nél jellemző)
 + statisztikai adatok idő alapú megjelenítése
-
+```
 
 ### R & S ESMB mérővevővel és ADVANTEST R9211 típusú FFT spektrumanalizátorral történő térerősség mérés
 
@@ -188,61 +188,57 @@ A mérés során kezelni kell az ESMB mérővevőt, és ezzel összhangban az FF
 
 A méréshez egyedi méréseket kell tudni definiálni (pl:SOLT_540), ezek külön-külön beállíthatóak és ütemezhetőek kell legyenek.
 
-(Az Advantest R9211 típusú FFT analizátor 85dBuV bemeneti bemeneti szint fölött automatikusan bekapcsolja  a bemeneti csillapítóját, és lefelé 80dBuV-nál kapcsolja ki. A rendszer ahhoz, hogy tudja, be van-e kapcsolva a csillapító, referencia mérés végez egy üres csatornán mind az Advantest FFT analizátorral, mind az ESMB mérővevővel.  Az ESMB és az FFT által mért szinteknek közel kell leniük egymáshoz. Gyakorlatban ez azt jelenti majd, hogy két egyenlet fogja leírni az RF bemenet-FFT mérési eredménye közötti konverziót, és a megfelelőt kell alkalmazni.)
-Az ESMB bemeneti csillapítójának a státuszát ki kell olvasni és hozzá kell adni korrekcióként a bemeneti csillapítót, ha az be van kapcsolva.
-
-
-
-
+(Az Advantest R9211 típusú FFT analizátor 85dBuV bemeneti bemeneti szint fölött automatikusan bekapcsolja  a bemeneti csillapítóját, és lefelé 80dBuV-nál kapcsolja ki. A rendszer ahhoz, hogy tudja, be van-e kapcsolva a csillapító, csillapító státusz lekérdezést kell alkazmazzon.  Az ESMB és az FFT által mért szinteknek közel kell lenniük egymáshoz. Gyakorlatban ez azt jelenti majd, hogy két egyenlet fogja leírni az RF bemenet-FFT mérési eredménye közötti konverziót, és a megfelelőt kell alkalmazni.)
 
 #### A mérés során beállítható paraméterek
 
 ##### Input paraméterek
 
-* ESMB vételi frekvencia: 10 kHz és 30 MHz között szabadon válsztható érték (1 Hz lépésközzel)
-* ESMB sávszélesség: a műszer által felkínál sávszélességek (mindig nagyobbnak kell lennie az FFT analizátor spanjénél)
-* ESMB Bemeneti osztó: Low Noise, Normal, Low Distortion
-* ESMB Mérési idő: Mérési idő: az az időtartam, amíg a mérés történik. Default érték 0.2 sec.(műszeren beállítható érték
-* ESMB Detektor mód:	PEAK, AVG, FAST, RMS
-* ESMB Demodulációs mód: AM, CW, USB, LSB, ISB
-* R9211C FFT SPAN: Mindig kisebb, mint az ESMB KF sávszélessége. 1Hz-10kHz között az 1, 2, 5 raszter szerint.
-* R9211C FFT ablakfüggvény:Default érték Hanning, ezen kívül a műszer által fölkínált (MINIMUM, FLATPASS, RECT)
-* R9211C átlagolási mód: Lineáris, MaxHold
-* R9211C FFT átlagolási idő: Másodpercben megadható, max 900sec.
-* R9211C FFT center frekvencia (zoom), mindig 75 kHz
-* Az átlagolást a vezérlőprogram végzi
+- ESMB vételi frekvencia: 10 kHz és 30 MHz között szabadon válsztható érték (1 Hz lépésközzel)
++ ESMB sávszélesség: a műszer által felkínál sávszélességek (mindig nagyobbnak kell lennie az FFT analizátor spanjénél)
++ ESMB Bemeneti osztó: Low Noise, Normal, Low Distortion
+- ESMB Mérési idő: Mérési idő: az az időtartam, amíg a mérés történik. Default érték 0.2 sec.(műszeren beállítható érték
+- ESMB Detektor mód:	PEAK, AVG, FAST, RMS
++ ESMB Demodulációs mód: AM, CW, USB, LSB, ISB
++ R9211C FFT SPAN: Mindig kisebb, mint az ESMB KF sávszélessége. 1Hz-10kHz között az 1, 2, 5 raszter szerint.
++ R9211C FFT ablakfüggvény:Default érték Hanning, ezen kívül a műszer által fölkínált (MINIMUM, FLATPASS, RECT)
+- R9211C átlagolási mód: Lineáris, MaxHold
+- R9211C FFT átlagolási idő: Másodpercben megadható, max 900sec.
++ R9211C FFT center frekvencia (zoom), mindig 75 kHz(a GUI-n nem kell, hogy megjelenjen)
+- Az átlagolást a vezérlőprogram végzi(a műszer nem megfelelő működése miatt, a specifikáció nem tartalmazza)
 
-* K faktor: keskenysávon konstans adat, hozzárendelhetőnek kell lennie egy antennához.U[dBuV]=P[dBm]+107[dB/uV],
++ ESMB, K faktor: keskenysávon konstans adat, hozzárendelhetőnek kell lennie egy antennához.U[dBuV]=P[dBm]+107[dB/uV],
 E[dBuV/m]=U[dBuV]+K- Teljes mérés időtartama: A mérés időtartama/ mérési idő megadja a mért minták számát.
-* Mérési időtartam: secundumban megadható érték
-* Teljesítmény sávszélesség %:	Default érték 99% a teljes FFT sávszélességben mérhető jelteljesítményhez képest.
-
-*a mérési indítást közvetlen konfiguráció követi, az első adatkinyerés időpontjának nem kell megegyezni a mérés indításának időpontjával
-* az FFT average mérés végén a program fejezze be a futását.
-*Az ESMB-nél kell-e 10 MHz-es referencia jel.
-*Az FFT korrekciónál deklarálni kell tudnunk egy referencia adót, amiről vesszük az etalon jelet
+- R9211 FFT, U[dBuV]=U[dBV]+120
++ Mérési időtartam: secundumban megadható érték megegyezik az AVG time értékével
++ Teljesítmény sávszélesség %:	Default érték 99% a teljes FFT sávszélességben mérhető jelteljesítményhez képest.
++ a mérési indítást közvetlen konfiguráció követi, az első adatkinyerés időpontjának nem kell megegyezni a mérés indításának időpontjával
+- az FFT average mérés végén a program fejezze be a futását.
++ Az ESMB-nél 10 MHz-es referencia jelet kell rákötni.
+- Az FFT korrekciónál deklarálni kell tudnunk egy referencia adót, amiről vesszük az etalon jelet, ezt periódikusan automatizálva kell végeznünk és a mérés végén el kell tárolni ezt a frekvencia korrekciós értéket
+ 
 
 ##### Kimeneti paraméterek:
 
-* a spektrumanalizátor által kiadott spektrum
-* az FFT spektrumban markerezési lehetőséget biztosít a rendszer, mely markereket a rendszer időbélyegükkel tárol.
-* a kiválasztott teljesítmény sávszélességhez tartozó sávot a rendszer spektrumképen ábrázolja.
-* a mért eredményeket [dBuV/m]-ben ábrázolja a rendszer. U[dBuV]=P[dBm]+107[dB/uV],
-E[dBuV/m]=U[dBuV]+K
-* R9211-nél a kimeneti szint [dBV]-ban kerül megadásra a spektrumképet [dBuV]-ban kell kijelezni U[dBuV]=U[dBV]+120 
-* A mérés befejeztével statisztikai adatokat számít a rendszer: Medián, MAXMUM, MINIMUM, RANGE(ezeket a statisztikai értékeket az ESMB által mért térerősség pontokból tudjuk kiszámítani) 
-* spektrum teljesítménysávszélességében számított [dBm]
-* a végeredményben megjelenített frekvenciapontokat az ESMB vevőfrekvencia alapján kell kiszámítania a programnak, ezzel gyakorlatilag korrigálva a keverés miatti frekvencia tolást. (fc a végső számításnál fesmb )
-* a szoftvernek az FFT spektrumból meg kell határoznia a beállított érték szerinti teljesítmény sávszélességet.
++ a spektrumanalizátor által kiadott spektrum
+- az FFT spektrumban markerezési lehetőséget biztosít a rendszer, mely markereket a rendszer időbélyegükkel tárol.
+- a kiválasztott teljesítmény sávszélességhez tartozó sávot a rendszer spektrumképen ábrázolja.
+- a mért eredményeket [dBuV/m]-ben ábrázolja a rendszer. U[dBuV]=P[dBm]+107[dB/uV],E[dBuV/m]=U[dBuV]+K az ESMB esetében
+- R9211-nél a kimeneti szint [dBV]-ban kerül megadásra a spektrumképet [dBuV]-ban kell kijelezni U[dBuV]=U[dBV]+120 
++ A mérés befejeztével statisztikai adatokat számít a rendszer: Medián, MAXMUM, MINIMUM, RANGE(ezeket a statisztikai értékeket az ESMB által mért térerősség pontokból tudjuk kiszámítani) 
++ spektrum teljesítménysávszélességében számított [dBm]
+- a végeredményben megjelenített frekvenciapontokat az ESMB vevőfrekvencia alapján kell kiszámítania a programnak, ezzel gyakorlatilag korrigálva a keverés miatti frekvencia tolást. (fc a végső számításnál fesmb )
++ a szoftvernek az FFT spektrumból meg kell határoznia a beállított érték szerinti teljesítmény sávszélességet.
+- az OBW mérés előtt markerekkel kell jelölnünk a kívánt OBW vizsgálati tartományt, a későbbiekben e két marker között kerül kiszámításra az OBW
+- +/- 2bin-es (5 adatpontból álló interpolációt kell használni a keresett frekvencia pontos meghatározásához)
 
 ##### Mérési metódus megjegyzés:
 
-* az ESMB mérővevőhöz a referencia jelet 10 MHz-es meinberg típusú referencia generátor szolgáltatja, ennek a generátornak az állapotát periodikusan lekérdezi a rendszer, mely állapotokat időbélyegükkel együtt tárolja, hiba esetén riasztást ad a rendszer.
-* A kiválasztott időintervallumba eső spektrum adatsorok mentése csv file-ba rögzítve a mérés dátumát, idejét, a markerekhez tartozó adatokkal együtt. Ugyancsak menteni kell a markerezett spektrumképeket csv és jpg fileokban
-* A mérés kikapcsolható kell legyen.
-* A markerekhez tartozó remarkokat a csv file-nak tartalmaznia kell.
-* Az ESMB csillapítójának státuszát le kell kérdezni és a megfelelő korrekciót hozzá kell adni az FFT szintjéhez (státusz lekérdezés: "INPut:ATTenuation:STATe?" ha visszatérő érték 0 akkor nincs beiktatva csillapító, ha 1 akkor be van iktatva,)
-*Az ESMB a saját mért szintet kikorrigálja a korrekció csak a KF kimenetre vonatkozik!
++ az ESMB mérővevőhöz a referencia jelet 10 MHz-es meinberg típusú referencia generátor szolgáltatja, ennek a generátornak az állapotát periodikusan lekérdezi a rendszer, mely állapotokat időbélyegükkel együtt tárolja, hiba esetén riasztást ad a rendszer.
+- A kiválasztott időintervallumba eső spektrum adatsorok mentése csv file-ba rögzítve a mérés dátumát, idejét, a markerekhez tartozó adatokkal együtt. Ugyancsak menteni kell a markerezett spektrumképeket csv és jpg fileokban
+- A mérés kikapcsolható kell legyen.
+- A markerekhez tartozó remarkokat a csv file-nak tartalmaznia kell.
+- Az ESMB csillapítójának státuszát le kell kérdezni és a megfelelő korrekciót hozzá kell adni az FFT szintjéhez (státusz lekérdezés: "INPut:ATTenuation:STATe?" ha visszatérő érték 0 akkor nincs beiktatva csillapító, ha 1 akkor be van iktatva,), az ESMB a saját mért szintet kikorrigálja a korrekció csak a KF kimenetre vonatkozik!
 
 ### Frekvenciamérés EK895 típusú mérővevővel és Advantest R9211C típusú FFT analizátorral
 
