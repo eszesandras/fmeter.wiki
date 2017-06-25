@@ -5,8 +5,8 @@ A specifikációban nem fogalmazott általános megjegyzések:
 
 |megnevezés|fejlesztési státusz|
 |---|---|
-|- ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) * minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani|-|
-|- ![#f03c15](https://placehold.it/15/f03c15/000000?text=+)  * Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés|-|
+| ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) * minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani|-|
+| ![#f03c15](https://placehold.it/15/f03c15/000000?text=+)  * Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés|-|
 
 
 A specifikációban meg fogalmazott általános megjegyzések:
