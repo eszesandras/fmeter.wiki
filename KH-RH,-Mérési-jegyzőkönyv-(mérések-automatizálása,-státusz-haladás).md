@@ -2,7 +2,6 @@
 
 ## KH-RH mérőrendszer
 
-[[/architecture/ah-khrh-hedgehog.deployment.png]]
 
 *az összes szolgáltatásnak a guitól függetlenül a háttérben kell futniuk.
 *minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani.
@@ -165,9 +164,7 @@ E[dBuV/m]=U[dBuV]+K
 
 ### R & S ESMB mérővevővel és ADVANTEST R9211 típusú FFT spektrumanalizátorral történő térerősség mérés
 
-[[/architecture/mixer.png]]
 
-[[/architecture/esmb-korr.png]]
 
 Az ESMB mérővevő a KHRH számítógép alhálózatára közvetlenül csatlakozik a 10.0.1.6-os címen, az Advantest R9211C típusú FFT analizátor a GPIB átalakítóra csatlakozik a 8-as GPIB címen. A mérés nem hajtható végre egyidejűleg a **Térerősség mérés Rohde & Schwarz ESMB típusú műszerrel** méréssel. A vevő 10.7 MHz-es KF-je 75 kHz-re van lekeverve, az FFT analizátor a 75 kHz-en végez 800 pontos ZOOM-FFT-t. A mérés alkalmas azonos csatornán üzemelő műsorszóró adók térerősségmérésére. A végeredmény egy térerősséghelyes spektrumkép.
 *Két markert kell tenni, ami között méri az obw-t
@@ -238,7 +235,6 @@ E[dBuV/m]=U[dBuV]+K
 
 ### Frekvenciamérés EK895 típusú mérővevővel és Advantest R9211C típusú FFT analizátorral
 
-[[/architecture/mixer-ek895.png]]
 
 A vevőből egyenes fekvésben 12kHz névleges KF értéken érkezik a jel az FFT analizátorra, azt ZOOM FFT-vel méri a szoftver tetszőleges sávszélességben. A vevő érzékenységét egy mérés során kell AGC módban megmérni, majd utána fixen kell az érzékenységet beállítani, mivel az FFT-s mérés során nem lehet AGC bekapcsolva. 
 
