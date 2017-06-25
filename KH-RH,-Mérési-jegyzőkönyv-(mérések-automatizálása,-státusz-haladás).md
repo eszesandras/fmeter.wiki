@@ -1,4 +1,4 @@
-##Ezen a wiki oldalon megtalálhatók az aktuális mérések aktuális státuszai.
+## Ezen a wiki oldalon megtalálhatók az aktuális mérések aktuális státuszai.
 
 A specifikációban nem fogalmazott általános megjegyzések:
 
