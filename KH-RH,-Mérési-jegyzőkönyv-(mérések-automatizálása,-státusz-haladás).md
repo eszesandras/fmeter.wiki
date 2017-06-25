@@ -1,6 +1,6 @@
 ## Ezen a wiki oldalon megtalálhatók az aktuális mérések aktuális státuszai.
 
-<span style="color:orange;">Word up</span>
+<bacground="orange;">Word up</span>
 A specifikációban nem fogalmazott általános megjegyzések:
 
 |megnevezés|fejlesztési státusz|
