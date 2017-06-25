@@ -1,5 +1,6 @@
 ## Ezen a wiki oldalon megtalálhatók az aktuális mérések aktuális státuszai.
 
+- ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `#f03c15`
 A specifikációban nem fogalmazott általános megjegyzések:
 
 |megnevezés|fejlesztési státusz|
