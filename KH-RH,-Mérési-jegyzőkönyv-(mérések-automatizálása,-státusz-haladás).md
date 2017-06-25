@@ -26,38 +26,40 @@ A mérőműszer Etherneten keresztül vezérelhető.
 
 ##### Input paraméterek
 
-* Ref level: beállítható, default érték: 107 dBuV
-* AVG időre vagy NO-ra átlagoljon: 4-256-ig megadható paraméter
-* VBW: OFF vagy a műszer által felkínált valamennyi érték (0.2MHz..2MHz függ az alkalmazott RBW-től)
-* RBW: a műszer által felkínált valamennyi érték (1MHz..20 MHz 1,2,3,5,10 lépések szerint)
-* No of value: spektrumonkénti minta szám alapértelmezett értéke 6001, egyébként a műszer által felkínált valamennyi érték (21...632891 pontig)
-* Start frekvencia: min=10 kHz, maximum=30 MHz, a műszer által felkínált 1 Hz raszterben megadható érték.
-* Stop frekvencia:  min=10 kHz, maximum=30 MHz, a műszer által felkínált 1 Hz raszterben megadható érték.
-* Statisztikai funkciók: a műszer által felkínált valamennyi statisztikai funkció választásának a lehetősége (ACT, AVG, MAX, MAX_AVG, MIN, MIN_AVG, ALL)
-* Detektor:RMS átlagolási mód
-* Mérés időtartama: másodpercben megadott tetszőleges adat (ez az idő a start és stop triggerelések között értendő)
-* Mintavételi periódus: másodpercben megadott a **Mérés időtartama**-nál mindenféleképpen kisebb tetszőleges érték. 
-* K-faktor értéke: Egy dB/m dimenziójú adat, ami a rendszer kalibrálásából fakad, és amely mindenfajta térerősségmérésre érvényes. Azaz a dBµV-ban mért szintértékekhez hozzá kell adni. U[dBuV]=P[dBm]+107[dB/uV],
+```diff
+- Ref level: beállítható, default érték: 107 dBuV
++ AVG időre vagy NO-ra átlagoljon: 4-256-ig megadható paraméter
+- VBW: OFF vagy a műszer által felkínált valamennyi érték (0.2MHz..2MHz függ az alkalmazott RBW-től)
++ RBW: a műszer által felkínált valamennyi érték (1MHz..20 MHz 1,2,3,5,10 lépések szerint)
++ No of value: spektrumonkénti minta szám alapértelmezett értéke 6001, egyébként a műszer által felkínált valamennyi érték (21...632891 pontig)(detektor módban csak 21715)
++ Start frekvencia: min=10 kHz, maximum=30 MHz, a műszer által felkínált 1 Hz raszterben megadható érték.
++ Stop frekvencia:  min=10 kHz, maximum=30 MHz, a műszer által felkínált 1 Hz raszterben megadható érték.
+- Statisztikai funkciók: a műszer által felkínált valamennyi statisztikai funkció választásának a lehetősége (ACT, AVG, MAX, MAX_AVG, MIN, MIN_AVG, ALL)
++ Detektor:RMS átlagolási mód
++ Mérés időtartama: másodpercben megadott tetszőleges adat (ez az idő a start és stop triggerelések között értendő) ez a cheduling ablakban állítható
++ Mintavételi periódus: másodpercben megadott a **Mérés időtartama**-nál mindenféleképpen kisebb tetszőleges érték ez a scheduling ablakban állítható
++ K-faktor értéke: Egy dB/m dimenziójú adat, ami a rendszer kalibrálásából fakad, és amely mindenfajta térerősségmérésre érvényes. Azaz a dBµV-ban mért szintértékekhez hozzá kell adni. U[dBuV]=P[dBm]+107[dB/uV],
 E[dBuV/m]=U[dBuV]+K
-* Antennatípus:	Szintén fix bemeneti adat, amely a reprezentációban megjelenik.
-* Földrajzi helységnév:	Input adat, TARNOK.
-* Földrajzi szélesség:	Input adat: 47.380 , ezeket egy gps vevőből kell kivenni
-* Földrajzi hosszúság:	Input adat: 18.877 
-* Módosítás: a mérés során a műszerből jövő adatokat a sweep time-nak megfelelő sűrűséggel kell megjeleníteni, de menteni csak a megadott period időközönként kell tudni. 
-
++ Antennatípus:	Szintén fix bemeneti adat, amely a reprezentációban megjelenik.
++ Földrajzi helységnév:	Input adat, TARNOK.
++ Földrajzi szélesség:	Input adat: 47.380 , ezeket egy gps vevőből kell kivenni
++ Földrajzi hosszúság:	Input adat: 18.877 
+- Módosítás: a mérés során a műszerből jövő adatokat a sweep time-nak megfelelő sűrűséggel kell megjeleníteni, de menteni csak a megadott period időközönként kell tudni(az eredeti specifikáció nem tartalmazza). 
+```
+```diff
 ##### Output paraméterek:
 
-* A kimeneti spketrumot egy spektrumképen vagy valósidejű vízesésdigrammal jeleníti meg a rendszer.
-* A kimeneti spektrumképnek markerezhetőnek kell lennie.
-
++ A kimeneti spketrumot egy spektrumképen vagy valósidejű vízesésdigrammal jeleníti meg a rendszer.
++ A kimeneti spektrumképnek markerezhetőnek kell lennie.
+```
 ##### Mérési metódus megjegyzés:
-
-* A már végrehajtott mérési programokat adataikkal együtt törölni kell tudni. Új méréseket lehetőleg egy adott formátumú file-ból beolvasva tudni kell bővíteni. 
-* A méréseket előre definiált ütemezés szerint hajtja végre a rendszer.
-* A mérés triggerelt start illetve stop mérési pontokkal rendelkezik.
-* A rendszer manuális méréseket is végre tud hajtani. 
-* A mérésekhez prioritás rendelhető 5 szinten (1:alacsony-5:magas). 
-
+```diff
+- A már végrehajtott mérési programokat adataikkal együtt törölni kell tudni. Új méréseket lehetőleg egy adott formátumú file-ból beolvasva tudni kell bővíteni. 
++ A méréseket előre definiált ütemezés szerint hajtja végre a rendszer.
++ A mérés triggerelt start illetve stop mérési pontokkal rendelkezik.
+- A rendszer manuális méréseket is végre tud hajtani. 
+- A mérésekhez prioritás rendelhető 5 szinten (1:alacsony-5:magas). 
+```
 ### Sávfoglaltsági mérés HP 8591 E típusú spektrumanalizátorral
 
 A műszer GPIB interfészen keresztül lehet vezérelhető, amit a központi hálózattal egy ethernet-GPIB átalakítón keresztül lehet elérni.
@@ -65,42 +67,45 @@ A műszer GPIB interfészen keresztül lehet vezérelhető, amit a központi há
 #### A mérés során beállítható paraméterek
 
 ##### Input paraméterek
-
-* Ref level: mindig az adott mért maximumhoz állítandó +10 dB mértékű eltolással!
-* RBW: a műszer által fölkínált valamennyi érték (1 kHz, 3 kHz, 10 kHz, 30 kHz, 100 kHz, 300 kHz, 1 MHz, 3 MHz)
-* VBW/RBW arány: 0.1..10 között állítható, alapértelmezett 3.
-* Start frekvencia: min=10 kHz, maximum=30 MHz 
-* Stop frekvencia:  min=10 kHz, maximum=30 MHz 
-* Detektor: SAMPLE, PEAK
-* Sweeptime: a műszer által fölkínált valamennyi sweeptime (20 ms, 30 ms, 50 ms, 75 ms, 100 ms, 150 ms, 200 ms, 300 ms, 500 ms, 750 ms, 1000 ms, 1500 ms, 2 s, 3 s, 5 s, 7,5 s, 10 s, 15 s, 20 s, 30 s, 50 s, 75 s, 100 s)kiadódik a SPAN és az RBW, VBW értékekből  
-* Mérés időtartama: másodpercben megadott tetszőleges adat (ez az idő a start és stop triggerelések között értendő)
-* Mintavételi periódus: másodpercben megadott a **Mérés időtartama**-nál mindenféleképpen kisebb tetszőleges érték. 
-* K-faktor értéke:	Egy dB/m dimenziójú adat, ami a rendszer kalibrálásából fakad, és amely mindenfajta térerősségmérésre érvényes. Azaz a dBµV-ban mért szintértékekhez hozzá kell adni. U[dBuV]=P[dBm]+107[dB/uV],
+```diff
+- Ref level: mindig az adott mért maximumhoz állítandó +10 dB mértékű eltolással , illetve fixen beállítható [dBuV] érték!
++ RBW: a műszer által fölkínált valamennyi érték (1 kHz, 3 kHz, 10 kHz, 30 kHz, 100 kHz, 300 kHz, 1 MHz, 3 MHz)
+- VBW/RBW arány: 0.1..10 között állítható, alapértelmezett 3.
++ Start frekvencia: min=10 kHz, maximum=30 MHz 
++ Stop frekvencia:  min=10 kHz, maximum=30 MHz 
++ Detektor: SAMPLE, PEAK
+- Sweeptime: visszatérő érték kiadódik a SPAN és az RBW (egy mérési periódusnak nagyobbnak kell lennie egy sweeptime-nál
++ Mérés időtartama: másodpercben megadott tetszőleges adat (ez az idő a start és stop triggerelések között értendő) schedulinghoz tartozik
++ Mintavételi periódus: másodpercben megadott a **Mérés időtartama**-nál mindenféleképpen kisebb tetszőleges érték, schedulinghoz tartozik. 
++ K-faktor értéke:	Egy dB/m dimenziójú adat, ami a rendszer kalibrálásából fakad, és amely mindenfajta térerősségmérésre érvényes. Azaz a dBµV-ban mért szintértékekhez hozzá kell adni. U[dBuV]=P[dBm]+107[dB/uV],
 E[dBuV/m]=U[dBuV]+K
-* Antennatípus:	választató input adat, amely a reprezentációban megjelenik.
-* Földrajzi helységnév:	Input adat, TARNOK.
-* Földrajzi szélesség:	Input adat: 47.380
-* Földrajzi hosszúság:	Input adat: 18.877 
-
++ Antennatípus:	választató input adat, amely a reprezentációban megjelenik.
+- Földrajzi helységnév:	Input adat, TARNOK.
+- Földrajzi szélesség:	Input adat: 47.380
+- Földrajzi hosszúság:	Input adat: 18.877 
+```
 ##### Output paraméterek
+```diff
++ A kimeneti speketrum egy spektrumkép
+- valósidejű vízesésdigramm
+? A kimeneti spektrumképnek markerezhetőnek kell lennie.
+- teszt mérésnek rendelkeznie kell, visszaadja a sweeptim-ot és megjelenít egy spektrumképet, amit nem ír bele a db-be(specifikáció nem tartalmazza)
+- referencia szintek dBuV (műszernek RefLevel[dBuV]-107 t küldjük ki)
+- 100 dB a dinamika tartomány,( a megjelenítés teteje a RefLevel , a képernyő alja RefLevel-100)
+- a GUI 1/4-t teheti ki a konfig felület, 
+- ha a sweeptime nagyobb mint a beállított periódus lekérdezési idő, akkor a próba mérés eredményeképpen jelölje pirossal.
++ dBuV-os megjelenítési lehetőség, (a mérést ott is dBuV/m-ben kell tudni tárolni, de a diagramon figyelmen kívűl hagyjuk a Kfactort)(a specifikáció nem tartalmazza).
+```
 
-* A kimeneti speketrumot egy spektrumképen vagy valósidejű vízesésdigrammal jeleníti meg a rendszer.
-* A kimeneti spektrumképnek markerezhetőnek kell lennie.
-* teszt mérésnek rendelkeznie kell, visszaadja a sweeptim-ot és megjelenít egí spektrumképet, amit nem ír bele a db-be
-* referencia szintek dBuV
-* 100 dB a dinamika tartomány, a megjelenítés teteje, ref_level+10 dB
-* a GUI 1/4-t teheti ki a konfig felület, 
-* ha a sweeptime nagyobb mint a beállított periódus lekérdezési idő, akkor jelölje pirossal.
-* dBuV-os megjelenítési lehetőség, amérést ott is dBuV/m-ben kell tudni tárolni.
-* mértékegység!!
 
 ##### Mérési metódus megjegyzés:
-
-* A méréseket előre definiált ütemezés szerint hajtja végre a rendszer.
-* A mérés triggerelt start illetve stop mérési pontokkal rendelkezik.
-* A rendszer manuális méréseket is végre tud hajtani. 
-* A mérésekhez prioritás rendelhető 5 szinten (1:alacsony-5:magas).
-* A sweeptime csak egy visszaérkező érték, nem tudjuk megadni.
+```diff
+- A méréseket előre definiált ütemezés szerint hajtja végre a rendszer.
+- A mérés triggerelt start illetve stop mérési pontokkal rendelkezik.
++ A rendszer manuális méréseket is végre tud hajtani. 
+- A mérésekhez prioritás rendelhető 5 szinten (1:alacsony-5:magas).
+- A sweeptime csak egy visszaérkező érték, nem tudjuk megadni.
+```
 ### Térerősség mérés HP 8591 E típusú spektrumanalizátorral
 
 A műszer ennél a mérésnél idő tartományban mér (Zero span), azaz egy adott RBW sávszélességű vevőt kapunk és szint-idő mérést végzünk.
