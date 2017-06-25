@@ -15,6 +15,7 @@ A specifikációban meg fogalmazott általános megjegyzések:
 ? Minden méréstípust deklarálni kell tudnunk, ehhez egy legördülő fület kell tennünk
 - A schedulingnál lehet egyszeri illetve periódikus schedulingba is
 - A schedulingnak a mérés deklarálásához használt ablakkal közös ablakban kell megnyílnia, ha végrehajtódott a mérés jelezni kell az elkészültét.
+- A schedulindban a kezdeti dátum illetve ez egyéb periodicitás, valamint intervallumnak közös ablakban kell lennie.
 ```
 
 ### Sávfoglaltsági mérés NARDA 3000 RX típusú műszerrel
