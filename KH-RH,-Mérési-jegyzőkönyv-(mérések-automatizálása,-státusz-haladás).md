@@ -1,13 +1,12 @@
 ## Ezen a wiki oldalon megtalálhatók az aktuális mérések aktuális státuszai.
 
-```diff
 
 
 A specifikációban nem fogalmazott általános megjegyzések:
 
 |megnevezés|fejlesztési státusz|
 |---|---|
-|+ minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani|- ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) |
+|```diff+ minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani```|-|
 |  * Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés|- ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) |
 
 
@@ -283,4 +282,3 @@ jelteljesítményhez képest.
 * A teljesítmény sávszélesség értékének megfelelő spektrumrészt jelölni kell, a mért érték numerikusan is meg kell jelenjen.
 * A kimeneti spektrumképnek nem kell szinthelyesnek lennie . 
 
-```
