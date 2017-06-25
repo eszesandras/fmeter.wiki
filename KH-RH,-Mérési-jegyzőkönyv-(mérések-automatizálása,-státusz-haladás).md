@@ -6,7 +6,9 @@ A specifikációban nem fogalmazott általános megjegyzések:
 
 |megnevezés|fejlesztési státusz|
 |---|---|
-|```diff+ minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani```|-|
+|```diff
++ minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani
+```|-|
 |  * Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés|- ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) |
 
 
