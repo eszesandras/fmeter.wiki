@@ -1,1 +1,3 @@
-Welcome to the fmeter wiki!
+Ezen a wiki oldalon megtalálhatók az aktuális mérések aktuális státuszai.
+
+
