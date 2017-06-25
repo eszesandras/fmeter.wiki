@@ -1,6 +1,9 @@
 ## Ezen a wiki oldalon megtalálhatók az aktuális mérések aktuális státuszai.
 
-<p style='color:red'>This is some red text.</p>
+```diff
++ this text is highlighted in green
+- this text is highlighted in red
+```
 A specifikációban nem fogalmazott általános megjegyzések:
 
 |megnevezés|fejlesztési státusz|
