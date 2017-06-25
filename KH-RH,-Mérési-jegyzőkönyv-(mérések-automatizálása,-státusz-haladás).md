@@ -8,14 +8,14 @@
 
 A specifikációban meg fogalmazott általános megjegyzések:
 
-|megnevezés|fejlesztési státusz|
-|---|---|
-|* az összes szolgáltatásnak a guitól függetlenül a háttérben kell futniuk.|-|
-|* valamennyi mérésnél képesnek kell tudnunk tűrés értékeket definiálni, ezekhez pedig riasztásokat rendelni.|-|
-|* A diagrammok gridelve legyenek|-|
-|* Minden méréstípust deklarálni kell tudnunk, ehhez egy legördülő fület kell tennünk|-|
-|* A schedulingnál lehet egyszeri illetve periódikus schedulingba is|?|
-|* A schedulingnak a mérés deklarálásához használt ablakkal közös ablakban kell megnyílnia, ha végrehajtódott a mérés jelezni kell az elkészültét.|-|
+```diff
+- az összes szolgáltatásnak a guitól függetlenül a háttérben kell futniuk.
+- valamennyi mérésnél képesnek kell tudnunk tűrés értékeket definiálni, ezekhez pedig riasztásokat rendelni.
+- A diagrammok gridelve legyenek
+? Minden méréstípust deklarálni kell tudnunk, ehhez egy legördülő fület kell tennünk
+- A schedulingnál lehet egyszeri illetve periódikus schedulingba is
+- A schedulingnak a mérés deklarálásához használt ablakkal közös ablakban kell megnyílnia, ha végrehajtódott a mérés jelezni kell az elkészültét.
+```
 
 ### Sávfoglaltsági mérés NARDA 3000 RX típusú műszerrel
 
