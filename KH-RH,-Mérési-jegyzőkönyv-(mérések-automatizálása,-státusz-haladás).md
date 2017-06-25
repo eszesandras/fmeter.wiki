@@ -1,9 +1,8 @@
 ## Ezen a wiki oldalon megtalálhatók az aktuális mérések aktuális státuszai.
 
 ```diff
-+ this text is highlighted in green
-- this text is highlighted in red
-```
+
+
 A specifikációban nem fogalmazott általános megjegyzések:
 
 |megnevezés|fejlesztési státusz|
@@ -284,3 +283,4 @@ jelteljesítményhez képest.
 * A teljesítmény sávszélesség értékének megfelelő spektrumrészt jelölni kell, a mért érték numerikusan is meg kell jelenjen.
 * A kimeneti spektrumképnek nem kell szinthelyesnek lennie . 
 
+```
