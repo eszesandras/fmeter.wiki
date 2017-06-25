@@ -44,7 +44,7 @@ E[dBuV/m]=U[dBuV]+K
 + Földrajzi helységnév:	Input adat, TARNOK.
 + Földrajzi szélesség:	Input adat: 47.380 , ezeket egy gps vevőből kell kivenni
 + Földrajzi hosszúság:	Input adat: 18.877 
-- Módosítás: a mérés során a műszerből jövő adatokat a sweep time-nak megfelelő sűrűséggel kell megjeleníteni, de menteni csak a megadott period időközönként kell tudni(az eredeti specifikáció nem tartalmazza). 
+- Módosítás: a mérés során a műszerből jövő adatokat a sweep time-nak megfelelő sűrűséggel kell megjeleníteni, de menteni csak a megadott period időközönként kell tudni(az eredeti specifikáció nem tartalmazza) ennek a fizikai lehetőségét megvizsgálásra kerül, a paralell lekérdezést ki kell zárni. 
 ```
 ```diff
 ##### Output paraméterek:
@@ -114,31 +114,32 @@ A műszer ennél a mérésnél idő tartományban mér (Zero span), azaz egy ado
 
 ##### Input paraméterek
 
-* vételi frekvencia: 10 kHz és 30 MHz között szabadon választható érték a műszer által megengedett frekvenciák. 
-* span: Zero span
-* RBW: valamennyi lehetőséget felkínálja a program (1 , 3, 10, 30 kHz)
-* VBW/RBW arány: 1..10 között változtatható, alapértelmezett 3. vagy Auto
-* Sweep time: a műszer által támogatott idők (20 ms, 30 ms, 50 ms, 75 ms, 100 ms, 150 ms, 200 ms, 300 ms, 500 ms, 750 ms, 1000 ms, 1500 ms, 2 s, 3 s, 5 s, 7,5 s, 10 s, 15 s, 20 s, 30 s, 50 s, 75 s, 100 s) 
-* Detektor: Sample, Pozitív csúcs (PPeak)
-* Mérés időtartama: A műszer start és stop triggeljelének közti időtartama (a **Sweep time**-nál mindenképp nagyobb érték!)
-* K-factor (antenna factor): keskenysávon konstans adat, hozzárendelhetőnek kell lennie egy antennához.U[dBuV]=P[dBm]+107[dB/uV],
-E[dBuV/m]=U[dBuV]+K
-
+```diff
++ vételi frekvencia: 10 kHz és 30 MHz között szabadon választható érték a műszer által megengedett frekvenciák. 
++ span: Zero span
++ RBW: valamennyi lehetőséget felkínálja a program (1 , 3, 10, 30 kHz)
++ VBW/RBW arány: 1..10 között változtatható, alapértelmezett 3. vagy Auto
+- Sweep time: visszatérő érték a span-ből és az RBW-ből adódik
++ Detektor: Sample, Pozitív csúcs (PPeak)
++ Mérés időtartama: A műszer start és stop triggeljelének közti időtartama (a **Sweep time**-nál mindenképp nagyobb érték, ezt a mérés előtt meg kell vizsgálni!)
++ K-factor (antenna factor): keskenysávon konstans adat, hozzárendelhetőnek kell lennie egy antennához.U[dBuV]=P[dBm]+107[dB/uV],E[dBuV/m]=U[dBuV]+K
+```
 ##### Kimeneti paraméterek:
-
-* Mért legnagyobb térerősség szint (ezt a 401 képpontból kell kiválasztani).
-* Adott térerősséget időpont-térerősség diagramon kell tudnunk megjeleníteni.
-* A mérés befejeztével statisztikai adatokat kell kiszámítani: MEDIAN, MAXMUM, MINIMUM, RANGE(ezeket a statisztikai értékeket a diagram képpontjaiból tudjuk kiszámítani) 
-* A már elmúlt mérések dátum-idő szerint kiválasztva az online-al megegyező módú megjelenítése.
-* Adott mérés kiválasztott paraméterére (pl: AVG) adott időtartamra idődiagramot kell tudni megjeleníteni, kimenteni.
-
+```diff
++ Mért legnagyobb térerősség szint (ezt a 401 képpontból kell kiválasztani).
++ Adott térerősséget időpont-térerősség diagramon kell tudnunk megjeleníteni.
++ A mérés befejeztével statisztikai adatokat kell kiszámítani: MEDIAN, MAXMUM, MINIMUM, RANGE(ezeket a statisztikai értékeket a diagram képpontjaiból tudjuk kiszámítani) 
+- A már elmúlt mérések dátum-idő szerint kiválasztva az online-al megegyező módú megjelenítése.
+- Adott mérés kiválasztott paraméterére (pl: AVG) adott időtartamra idődiagramot kell tudni megjeleníteni, kimenteni.
+```
 
 ##### Mérési metódus megjegyzés:
-
-* A kiválasztott időintervallumba eső adatsorok mentése csv file-ba rögzítve a mérés dátumát, idejét, adatsorát, statisztikai értékeit.
-* Figyelem: Az azonos műszerrel történő időzített, vagy manuális mérések esetén vizsgálni kell, hogy az adott műszer foglalt-e már. Ha igen, akkor üzenettel kell jelezni az időbeni átfedést, és az új mérési igényt vissza kell utasítani. A foglaltság után végrehajtható.
-* teszt mérés visszajött minimum sweeptime
-* a diagramot és az adatokat el kell tudni tárolni ki kell tudni listázni ezeket a térerősségméréseket
+```diff
+- A kiválasztott időintervallumba eső adatsorok mentése csv file-ba rögzítve a mérés dátumát, idejét, adatsorát, statisztikai értékeit.
+- Figyelem: Az azonos műszerrel történő időzített, vagy manuális mérések esetén vizsgálni kell, hogy az adott műszer foglalt-e már. Ha igen, akkor üzenettel kell jelezni az időbeni átfedést, és az új mérési igényt vissza kell utasítani. A foglaltság után végrehajtható.
+- teszt mérést mérés előtt végre kell hajtani, meg kell vizsgálni a minimum sweeptime-ot
+- a diagramot és az adatokat el kell tudni tárolni ki kell tudni listázni ezeket a térerősségméréseket
+```
 
 ### Térerősség mérés Rohde & Schwarz ESMB típusú műszerrel.
 
@@ -147,29 +148,29 @@ A mérés fő célja, hogy hiteles térerősséget mérjünk vagy egy értéket 
 #### A mérés során beállítható paraméterek
 
 ##### Input paraméterek
-
-* vételi frekvencia: 10 kHz és 30 MHz között szabadon válsztható érték (1 Hz lépésközzel)
-* sávszélesség: a műszer által fölkínált értékek (0.15, 1.5, 2.5, 3.0, 4.0, 6.0, 8.0, 9.0 kHz)
-* K faktor: eskenysávon konstans adat, hozzárendelhetőnek kell lennie egy antennához.U[dBuV]=P[dBm]+107[dB/uV],
+```diff
++ vételi frekvencia: 10 kHz és 30 MHz között szabadon válsztható érték (1 Hz lépésközzel)
++ sávszélesség: a műszer által fölkínált értékek (0.15, 1.5, 2.5, 3.0, 4.0, 6.0, 8.0, 9.0 kHz)
++ K faktor: keskenysávon konstans adat, hozzárendelhetőnek kell lennie egy antennához.U[dBuV]=P[dBm]+107[dB/uV],
 E[dBuV/m]=U[dBuV]+K
-* Bemeneti osztó: Low Noise, Normal, Low Distortion
-* Mérési idő: az az időtartam, amíg a mérés történik. Default érték 0.2 sec.(műszeren beállítható érték) 
-* Teljes mérés időtartama: A mérés időtartama/ mérési idő megadja a mért minták számát. Időtartam maximum: 900 sec.
-* Detektor mód:	PEAK, AVG, FAST, RMS
-* Demodulációs mód: AM, CW, USB, LSB, ISB
++ Bemeneti osztó: Low Noise, Normal, Low Distortion
++ Mérési idő: az az időtartam, amíg a mérés történik. Default érték 0.2 sec.(műszeren beállítható érték) 
++ Teljes mérés időtartama: A mérés időtartama/ mérési idő megadja a mért minták számát. Időtartam maximum: 900 sec.
++ Detektor mód:	PEAK, AVG, FAST, RMS
++ Demodulációs mód: AM, CW, USB, LSB, ISB
 
 ##### Kimeneti paraméterek
 
-* Adott térerősséget idő-térerősség diagramon jeleníti meg a rendszer.
-* A mérés befejeztével statisztikai adatokat kell kiszámítani: MEDIAN, AVG, MAXMUM, MINIMUM, RANGE(ezeket a statisztikai értékeket a diagram képpontjaiból számítja a rendszer) Adott mérés kiválasztott paraméterére (pl: AVG) adott időtartamra idődiagramot kell tudni megjeleníteni, kimenteni. 
-* A historikus mérések időbélyeg szerint kiválasztva az online-al megegyező módú megjelenítése.
++ Adott térerősséget idő-térerősség diagramon jeleníti meg a rendszer.
++ A mérés befejeztével statisztikai adatokat kell kiszámítani: MEDIAN, AVG, MAXMUM, MINIMUM, RANGE(ezeket a statisztikai értékeket a diagram képpontjaiból számítja a rendszer) Adott mérés kiválasztott paraméterére (pl: AVG) adott időtartamra idődiagramot kell tudni megjeleníteni, kimenteni. 
+- A historikus mérések időbélyeg szerint kiválasztva az online-al megegyező módú megjelenítése.
 
 ##### Mérési metódus megjegyzés
 
-* A kiválasztott időintervallumba eső adatsorokat a rendszer CSV állományba menti, rögzítve a mérés dátumát, idejét, adatsorát, statisztikai értékeit.
-* Figyelem: Az azonos műszerrel történő időzített, vagy manuális mérések esetén vizsgálni kell, hogy az adott műszer foglalt-e már. Ha igen, akkor a rendszer az operátornak jelzi az átfedést.
-* mérési holtidőknél kell tudnunk mérni ez az ESMB-nél jellemző
-* statisztikai adatok idő alapú megjelenítése
+- A kiválasztott időintervallumba eső adatsorokat a rendszer CSV állományba menti, rögzítve a mérés dátumát, idejét, adatsorát, statisztikai értékeit.
++ Figyelem: Az azonos műszerrel történő időzített, vagy manuális mérések esetén vizsgálni kell, hogy az adott műszer foglalt-e már. Ha igen, akkor a rendszer az operátornak jelzi az átfedést.
+- mérési holtidőt kell hagynunk (ESMB-nél jellemző)
++ statisztikai adatok idő alapú megjelenítése
 
 
 ### R & S ESMB mérővevővel és ADVANTEST R9211 típusú FFT spektrumanalizátorral történő térerősség mérés
