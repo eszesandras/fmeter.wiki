@@ -1,7 +1,9 @@
 ## Ezen a wiki oldalon megtalálhatók az aktuális mérések aktuális státuszai.
 
 
-
+```diff
++ minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani
+```
 A specifikációban nem fogalmazott általános megjegyzések:
 
 |megnevezés|fejlesztési státusz|
