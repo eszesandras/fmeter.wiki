@@ -241,6 +241,8 @@ E[dBuV/m]=U[dBuV]+K- Teljes mérés időtartama: A mérés időtartama/ mérési
 + ezek nem időzített mérések, hanem általában manuális mérések
 - Teljesítmény sávszélesség %:	Off, vagy ON default érték 99% a teljes FFT sávszélességben mérhető 
 jelteljesítményhez képest.
+- Adatpontok száma bizonyos span beállításoknál 800 tól eltérő lehet ezt le kell tudnunk kezelni
+- Az FFT analizátor számítási sebessége függ a spantől ezt le kell tudnunk kezelni
 ```
 
 ### Frekvenciamérés EK895 típusú mérővevővel és Advantest R9211C típusú FFT analizátorral
