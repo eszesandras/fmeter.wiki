@@ -249,6 +249,7 @@ jelteljesítményhez képest.
 
 
 A vevőből egyenes fekvésben 12kHz névleges KF értéken érkezik a jel az FFT analizátorra, azt ZOOM FFT-vel méri a szoftver tetszőleges sávszélességben. A vevő érzékenységét egy mérés során kell AGC módban megmérni, majd utána fixen kell az érzékenységet beállítani, mivel az FFT-s mérés során nem lehet AGC bekapcsolva. 
+Figyelembe kell venni az ek 891 kalibrációs tábláját, és a mért értékeket ennek megfelelően korrigálni kell.
 
 #### A mérés során beállítható paraméterek:
 
