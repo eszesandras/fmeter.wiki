@@ -228,7 +228,7 @@ E[dBuV/m]=U[dBuV]+K- Teljes mérés időtartama: A mérés időtartama/ mérési
 - a végeredményben megjelenített frekvenciapontokat az ESMB vevőfrekvencia alapján kell kiszámítania a programnak, ezzel gyakorlatilag korrigálva a keverés miatti frekvencia tolást. (fc a végső számításnál fesmb )
 + a szoftvernek az FFT spektrumból meg kell határoznia a beállított érték szerinti teljesítmény sávszélességet.
 - az OBW mérés előtt markerekkel kell jelölnünk a kívánt OBW vizsgálati tartományt, a későbbiekben e két marker között kerül kiszámításra az OBW
-- +/- 2bin-es (5 adatpontból álló interpolációt kell használni a keresett frekvencia pontos meghatározásához)
+- +/- 2bin-es (5 adatpontból álló interpolációt kell használni a keresett frekvencia pontos meghatározásához) ezt a markert a méréskezelőnek kell beállítani és ott kell interpolációval kiszámítani a lehetséges legnagyobb értéket
 ```
 ##### Mérési metódus megjegyzés:
 ```diff
