@@ -2,7 +2,7 @@
 
 A specifikációban meg nem fogalmazott általános megjegyzések:
 ```diff
-- minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani
++ minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani
 - Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés
 ```
 
