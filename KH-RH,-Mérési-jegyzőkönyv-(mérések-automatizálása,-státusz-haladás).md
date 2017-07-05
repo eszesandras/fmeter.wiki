@@ -59,7 +59,8 @@ E[dBuV/m]=U[dBuV]+K
 + A méréseket előre definiált ütemezés szerint hajtja végre a rendszer.
 + A mérés triggerelt start illetve stop mérési pontokkal rendelkezik.
 - A rendszer manuális méréseket is végre tud hajtani. 
-- A mérésekhez prioritás rendelhető 5 szinten (1:alacsony-5:magas). 
+- A mérésekhez prioritás rendelhető 5 szinten (1:alacsony-5:magas).
+- A sweeptime-otaformon meg kell tudnunk jeleníteni 
 ```
 ### Sávfoglaltsági mérés HP 8591 E típusú spektrumanalizátorral
 
@@ -188,6 +189,7 @@ A méréshez egyedi méréseket kell tudni definiálni (pl:SOLT_540), ezek kül�
 
 (Az Advantest R9211 típusú FFT analizátor 85dBuV bemeneti bemeneti szint fölött automatikusan bekapcsolja  a bemeneti csillapítóját, és lefelé 80dBuV-nál kapcsolja ki. A rendszer ahhoz, hogy tudja, be van-e kapcsolva a csillapító, csillapító státusz lekérdezést kell alkazmazzon.  Az ESMB és az FFT által mért szinteknek közel kell lenniük egymáshoz. Gyakorlatban ez azt jelenti majd, hogy két egyenlet fogja leírni az RF bemenet-FFT mérési eredménye közötti konverziót, és a megfelelőt kell alkalmazni.)
 
+
 #### A mérés során beállítható paraméterek
 
 ##### Input paraméterek
@@ -236,13 +238,14 @@ E[dBuV/m]=U[dBuV]+K- Teljes mérés időtartama: A mérés időtartama/ mérési
 - A kiválasztott időintervallumba eső spektrum adatsorok mentése csv file-ba rögzítve a mérés dátumát, idejét, a markerekhez tartozó adatokkal együtt. Ugyancsak menteni kell a markerezett spektrumképeket csv és jpg fileokban
 - A mérés kikapcsolható kell legyen.
 - A markerekhez tartozó remarkokat a csv file-nak tartalmaznia kell.
-- Az ESMB csillapítójának státuszát le kell kérdezni és a megfelelő korrekciót hozzá kell adni az FFT szintjéhez (státusz lekérdezés: "INPut:ATTenuation:STATe?" ha visszatérő érték 0 akkor nincs beiktatva csillapító, ha 1 akkor be van iktatva,), az ESMB a saját mért szintet kikorrigálja a korrekció csak a KF kimenetre vonatkozik!
+- Az ESMB csillapítójának státuszát le kell kérdezni és a megfelelő korrekciót hozzá kell adni az FFT szintjéhez (státusz lekérdezés: "INPut:ATTenuation:STATe?" ha visszatérő érték 0 akkor nincs beiktatva csillapító, ha 1 akkor be van iktatva,), az ESMB a saját mért szintet kikorrigálja a korrekció csak a KF kimenetre vonatkozik! a csillapító értéke 30 dB ezt a korrekciót hozzá kell adni, ha egy a státusz.
 - ki kell számolni az első átlagolás idejét mérés megkezdése előtt, ez ahhoz szükséges, hogy az FFT analizátor kiszámolja a kívánt pontokat
 + ezek nem időzített mérések, hanem általában manuális mérések
 - Teljesítmény sávszélesség %:	Off, vagy ON default érték 99% a teljes FFT sávszélességben mérhető 
 jelteljesítményhez képest.
 - Adatpontok száma bizonyos span beállításoknál 800 tól eltérő lehet(25-800) ezt le kell tudnunk kezelni
 - Az FFT analizátor számítási sebessége függ a spantől ezt le kell tudnunk kezelni
+
 ```
 
 ### Frekvenciamérés EK895 típusú mérővevővel és Advantest R9211C típusú FFT analizátorral
