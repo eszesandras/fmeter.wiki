@@ -4,6 +4,7 @@ A specifikációban meg nem fogalmazott általános megjegyzések:
 ```diff
 + minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani
 - Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés
+- A mérésnél deklarált értékeket a scheduling view-ban valamennyit meg kell jelenítenünk
 ```
 
 A specifikációban meg fogalmazott általános megjegyzések:
@@ -245,6 +246,8 @@ E[dBuV/m]=U[dBuV]+K- Teljes mérés időtartama: A mérés időtartama/ mérési
 jelteljesítményhez képest.
 - Adatpontok száma bizonyos span beállításoknál 800 tól eltérő lehet(25-800) ezt le kell tudnunk kezelni
 - Az FFT analizátor számítási sebessége függ a spantől ezt le kell tudnunk kezelni
+- Az ESMB bemeneti csillapítóját, ha nagyobb 85 dBuV-nál akkor ki kell kapcsolni az auto-t, ha kisebb akkor be kell kapcsolni az auto csillapítót.
++ a span-nek legördülő menüben kell lennie 1,2,5 minta szerint
 
 ```
 
@@ -291,3 +294,10 @@ jelteljesítményhez képest.
 * Az r9211 kimeneti spektrumkép értékei [dBuV]-ban vannak megadva
 * A mérésnél figyelembe kell venni sz EK895 korrekcióját, aminek a karakterisztikáját tárolnunk kell a programban.
 ```
+
+FFT referencia mérés.
+Ezt a mérést periódikusan kell végrehajtani, ennek az eredménye egy frekvencia korrekció érték,amit a későbbi méréseknél korrekcióként hozzá kell adni.
+20 Hz sávszélességű spektrumot mérünk
+
+GPS161 pozíció lekérdezés
+
