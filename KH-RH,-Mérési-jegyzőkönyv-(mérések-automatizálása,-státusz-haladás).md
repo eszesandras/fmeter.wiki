@@ -5,6 +5,7 @@ A specifikációban meg nem fogalmazott általános megjegyzések:
 + minimum 5 felhasználó kliensi kapcsolatát kell egy időben biztosítani
 - Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés
 - A mérésnél deklarált értékeket a scheduling view-ban valamennyit meg kell jelenítenünk
+- prioritás screen shot
 ```
 
 A specifikációban meg fogalmazott általános megjegyzések:
