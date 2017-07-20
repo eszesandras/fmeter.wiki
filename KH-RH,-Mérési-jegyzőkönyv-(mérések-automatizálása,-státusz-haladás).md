@@ -6,6 +6,8 @@ A specifikációban meg nem fogalmazott általános megjegyzések:
 - Időbar-ban jelezni, hogy hol tart a sávfoglaltsági mérés
 - A mérésnél deklarált értékeket a scheduling view-ban valamennyit meg kell jelenítenünk
 - prioritás screen shot
+- Adatbáziból kitörölhetőnek kell lennie a scheduloknak.
+- futó mérés felfüggesztése. 
 ```
 
 A specifikációban meg fogalmazott általános megjegyzések:
