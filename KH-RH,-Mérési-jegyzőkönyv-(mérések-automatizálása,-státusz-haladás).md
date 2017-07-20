@@ -8,6 +8,9 @@ A specifikációban meg nem fogalmazott általános megjegyzések:
 - prioritás screen shot
 - Adatbáziból kitörölhetőnek kell lennie a scheduloknak.
 - futó mérés felfüggesztése. 
+- méréseknek elnevezhetőnek kell lennie 50 kar max
+- a schedulingnál előfordul 20-30 sec várakozási idő
+- a schedulingnál egy időpontra lehet több mérést beütemezni, és sorrenbe teszi és abc sorrend szerint hajtja végre 
 ```
 
 A specifikációban meg fogalmazott általános megjegyzések:
