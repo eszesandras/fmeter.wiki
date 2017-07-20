@@ -240,6 +240,7 @@ E[dBuV/m]=U[dBuV]+K- Teljes mérés időtartama: A mérés időtartama/ mérési
 ```
 ##### Mérési metódus megjegyzés:
 ```diff
+- Internal server error hibát jelez, jelen állapotban egyetlen schedulált ESMB-FFT mérés sem fut le!!!
 + az ESMB mérővevőhöz a referencia jelet 10 MHz-es meinberg típusú referencia generátor szolgáltatja, ennek a generátornak az állapotát periodikusan lekérdezi a rendszer, mely állapotokat időbélyegükkel együtt tárolja, hiba esetén riasztást ad a rendszer.
 + A kiválasztott időintervallumba eső spektrum adatsorok mentése csv file-ba rögzítve a mérés dátumát, idejét, a markerekhez tartozó adatokkal együtt. Ugyancsak menteni kell a markerezett spektrumképeket csv és jpg fileokban
 + A mérés kikapcsolható kell legyen.
