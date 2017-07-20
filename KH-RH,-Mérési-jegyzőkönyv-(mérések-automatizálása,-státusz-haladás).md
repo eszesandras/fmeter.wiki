@@ -10,7 +10,7 @@ A specifikációban meg nem fogalmazott általános megjegyzések:
 - futó mérés felfüggesztése. 
 - méréseknek elnevezhetőnek kell lennie 50 kar max
 - a schedulingnál előfordul 20-30 sec várakozási idő
-- a schedulingnál egy időpontra lehet több mérést beütemezni, és sorrenbe teszi és abc sorrend szerint hajtja végre 
+- a schedulingnál egy időpontra lehet több mérést beütemezni, és sorrenbe teszi és abc sorrend szerint hajtja végre (István mondta)
 ```
 
 A specifikációban meg fogalmazott általános megjegyzések:
