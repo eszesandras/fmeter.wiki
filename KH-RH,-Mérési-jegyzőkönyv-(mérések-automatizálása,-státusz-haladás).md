@@ -303,10 +303,13 @@ jelteljesítményhez képest.
 ```
 
 FFT referencia mérés.
+```diff
 - Ezt a mérést periódikusan kell végrehajtani, ennek az eredménye egy frekvencia korrekció érték,amit a későbbi méréseknél korrekcióként hozzá kell adni.
 - 20 Hz sávszélességű spektrumot mérünk
 - DF77 adó jelét kell referenciűul vennünk ott kell megkeresni, az x koordinátához tartozó pozíciót.
-
+```
 
 GPS161 pozíció lekérdezés
+```diff
 - RS232-n le kell kérdeznünk az adott GPS pozíciókat.
+```
