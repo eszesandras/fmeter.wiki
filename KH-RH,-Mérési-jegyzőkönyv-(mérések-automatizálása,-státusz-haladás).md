@@ -191,6 +191,7 @@ Az ESMB mérővevő a KHRH számítógép alhálózatára közvetlenül csatlako
 Frekvencia kalibrálás: Az ESMB vevő GPS jelről van megtáplálva, de az FFT analizátornak nincs 10 MHz-es referencia bemenete, ezért definiált időben a német DCF-77 hívójelű adóra kell elvégezni egy spektrumfelvételt, referencia frekvenciamérést, és ami frekvenciahibát itt a rendszer kimér, azt minden spektrum felvételénél, megjelenítésénél figyelembe veszi korrekciós tényezőként, ezzel az eltolással jeleníti meg a spektrumot. Egy kalibrálás által indikált hibát a következő sikeres kalibrálásig veszi figyelembe a szoftver. Mivel a hiba a 75kHz mérésénél keletkezik, ezért a kalibrálás során kiszámolt hibával korrigálni kell a mérési eredményeket. Mivel a Hanning függvénnyel mért spektrumból a frekvencia számítható, ezt kell korrigálni a kalibrálásnál kimért hibával (pl: +1.7E-7).
 
 A mérés során kezelni kell az ESMB mérővevőt, és ezzel összhangban az FFT analizátort. A vevő RF bemenete és a 75kHz-en mért jelszint közötti konverziót konfigurálni kell tudni.
+Hiba:  "Az összes szoftvercsatorna-cím használatának általában csak egy módja (protokoll/hálózat cím/port) engedélyezett!!"
 
 A méréshez egyedi méréseket kell tudni definiálni (pl:SOLT_540), ezek külön-külön beállíthatóak és ütemezhetőek kell legyenek.
 
