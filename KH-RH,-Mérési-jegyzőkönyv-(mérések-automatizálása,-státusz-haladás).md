@@ -302,6 +302,7 @@ jelteljesítményhez képest.
 + A kimeneti spektrumképnek nem kell szinthelyesnek lennie . 
 - Az r9211 kimeneti spektrumkép értékei [dBuV]-ban vannak megadva
 ?? A mérésnél figyelembe kell venni sz EK895 korrekcióját, aminek a karakterisztikáját tárolnunk kell a programban.
+- a schedulingban nem szabad külön ábrázolni az EK895-t, mint külön mérést!
 ```
 
 FFT referencia mérés.
