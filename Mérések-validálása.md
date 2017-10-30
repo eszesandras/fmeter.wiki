@@ -1,1 +1,0 @@
-Cél: a mérések fizikai mennyiség szerinti pontosságának ellenőrzése
